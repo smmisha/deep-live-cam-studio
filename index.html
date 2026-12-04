@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep-Live-Cam Studio: локальная замена лиц для Windows</title>
+  <meta name="description" content="Десктопное приложение для замены лиц на фото, видео и в реальном времени через OBS Virtual Camera с поддержкой CUDA и DirectML.">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="alternate icon" href="./assets/icon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="nav-slab">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top" aria-label="Deep-Live-Cam Studio на главную" data-i18n-aria="navHomeAria">
+        <img class="wordmark-mark" src="./assets/logo.svg" alt="" width="32" height="32">
+        <span class="wordmark-text">
+          <span class="wordmark-title">deep-live-cam</span>
+          <span class="wordmark-sub">studio</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Навигация по странице" data-i18n-aria="navAria">
+          <a href="#requirements" data-i18n="navRequirements">требования</a>
+          <a href="#compare" data-i18n="navCompare">сравнение</a>
+          <a href="#workflow" data-i18n="navWorkflow">режимы</a>
+          <a href="#install" data-i18n="navInstall">установка</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-aria="langSwitchAria">
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true" title="Русский">ru</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false" title="Українська">ua</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">en</button>
+        </div>
+        <a class="btn btn--nav" href="./downloads/DeepLiveCam_Setup.exe" download="DeepLiveCam_Setup.exe" data-i18n="navDownload">
+          скачать .exe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1><span class="verb" data-i18n="heroVerb">меняйте</span> <span data-i18n="heroRest">лица в реальном времени</span></h1>
+          <p class="lead" data-i18n="heroLead">Отдельное окно для Windows, рендер фото и видео, прямой сигнал в Discord через OBS Virtual Camera.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./downloads/DeepLiveCam_Setup.exe" download="DeepLiveCam_Setup.exe" data-i18n="heroCtaPrimary">
+              скачать .exe (2,25 МБ)
+            </a>
+            <a class="btn btn--secondary" href="#workflow" data-i18n="heroCtaSecondary">режимы работы</a>
+          </div>
+          <div class="hero-meta-bar">
+            <span>windows 10/11 x64</span>
+            <span>cuda / directml</span>
+            <span>agpl-3.0</span>
+          </div>
+        </div>
+
+        <div class="screen-frame" data-slot="hero" data-kind="product" data-alt="Окно Deep-Live-Cam Studio с результатом замены лица">
+          <img
+            src="./assets/studio-main.png"
+            alt="Интерфейс Deep-Live-Cam Studio после замены нескольких лиц на фото"
+            data-i18n-alt="heroImgAlt"
+            width="1440"
+            height="900"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="section-rows">
+      <div class="container rows-layout">
+        <div class="rows-head">
+          <h2 data-i18n="reqHeading">платформы и состав сборки</h2>
+          <p class="lead" data-i18n="reqLead">Лёгкий веб-установщик настраивает окружение и докачивает веса под вашу видеокарту.</p>
+          <dl class="profile-summary">
+            <div>
+              <dt>nvidia rtx (cuda 12)</dt>
+              <dd data-i18n="reqProfileNvidia">onnxruntime-gpu + cuda graph для максимального fps в live и пакетном рендере</dd>
+            </div>
+            <div>
+              <dt data-i18n="reqProfileAmdTitle">amd и intel (directml)</dt>
+              <dd data-i18n="reqProfileAmd">автопереключение на directml при установке или откат на cpu</dd>
+            </div>
+          </dl>
+        </div>
+
+        <dl class="spec-list">
+          <div class="spec-row">
+            <dt data-i18n="spec1Label">Установщик и режимы</dt>
+            <dd>
+              <span data-i18n="spec1Title">DeepLiveCam_Setup.exe (2,25 МБ) для Windows 10 и 11 (64-бит)</span>
+              <span class="spec-detail" data-i18n="spec1Detail">Ярлыки для Web Studio App, браузера и классического PySide6</span>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec2Label">Аппаратное ускорение</dt>
+            <dd>
+              <span data-i18n="spec2Title">NVIDIA CUDA (RTX), AMD / Intel DirectML или CPU</span>
+              <span class="spec-detail" data-i18n="spec2Detail">Автовыбор onnxruntime-gpu или onnxruntime-directml при установке</span>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec3Label">AI-модели (~1,9 ГБ)</dt>
+            <dd>
+              <span>inswapper_128, GFPGAN-1024, GPEN-256/512, buffalo_l</span>
+              <span class="spec-detail" data-i18n="spec3Detail">Загружаются с HuggingFace с докачкой и проверкой размера</span>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec4Label">Видео и звук</dt>
+            <dd>
+              <span data-i18n="spec4Title">FFmpeg и аппаратные кодеки h264_nvenc / h264_amf</span>
+              <span class="spec-detail" data-i18n="spec4Detail">Сохранение аудиодорожки, чётных размеров кадра и исходного FPS</span>
+            </dd>
+          </div>
+          <div class="spec-row">
+            <dt data-i18n="spec5Label">Виртуальная камера</dt>
+            <dd>
+              <span data-i18n="spec5Title">Прямой вывод в OBS Virtual Camera (OBS Studio 33+)</span>
+              <span class="spec-detail" data-i18n="spec5Detail">Работает в Discord и Zoom даже при свёрнутом окне</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="compare" class="section-showcase">
+      <div class="container">
+        <div class="showcase-head">
+          <h2 data-i18n="cmpHeading">до и после обработки</h2>
+          <p class="lead" data-i18n="cmpLead">Потяните ползунок, чтобы сравнить исходный снимок и локальный вывод модели с улучшением GFPGAN.</p>
+        </div>
+
+        <figure class="showcase-figure">
+          <div class="ba-stage" id="ba-stage">
+            <img
+              class="ba-img ba-img--before"
+              src="./assets/compare-before.jpg"
+              alt="Исходный кадр до замены лиц"
+              data-i18n-alt="cmpBeforeAlt"
+              width="1280"
+              height="720"
+            >
+            <img
+              class="ba-img ba-img--after"
+              src="./assets/compare-after.jpg"
+              alt="Результат замены лиц через inswapper_128 и GFPGAN"
+              data-i18n-alt="cmpAfterAlt"
+              width="1280"
+              height="720"
+            >
+            <div class="ba-divider" aria-hidden="true"></div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/>
+              </svg>
+            </div>
+            <span class="ba-tag ba-tag--after" data-i18n="cmpTagAfter">после (cuda + gfpgan)</span>
+            <span class="ba-tag ba-tag--before" data-i18n="cmpTagBefore">до</span>
+            <input
+              type="range"
+              class="ba-range"
+              min="5"
+              max="95"
+              value="45"
+              aria-label="Сравнение кадра до и после замены лица"
+              data-i18n-aria="cmpRangeAria"
+            >
+          </div>
+          <figcaption class="showcase-caption">
+            <span data-i18n="cmpCaption">Реальный вывод ядра Deep-Live-Cam на нескольких лицах с маской рта</span>
+            <span class="mono-readout">inswapper_128_fp16, gfpgan-1024, mouth mask</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="workflow" class="section-switcher">
+      <div class="container">
+        <div class="switcher-top">
+          <div>
+            <h2 data-i18n="wfHeading">три режима одного окна</h2>
+            <p class="lead" data-i18n="wfLead">Локальный сервер FastAPI переключает студию рендера, live-камеру и контроль драйверов.</p>
+          </div>
+          <div class="tablist" role="tablist" aria-label="Экраны приложения" data-i18n-aria="wfTablistAria">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-live" id="tab-live" data-i18n="tabLive">
+              live и discord
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-compare" id="tab-compare" data-i18n="tabCompare">
+              студия и маппинг
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-diag" id="tab-diag" data-i18n="tabDiag">
+              диагностика gpu
+            </button>
+          </div>
+        </div>
+
+        <div class="blueprint-well">
+          <div class="panel-grid" id="panel-live" role="tabpanel" aria-labelledby="tab-live">
+            <div class="screen-frame" data-slot="tab-live-img" data-kind="product" data-alt="Экран Live Камеры">
+              <img src="./assets/studio-live.png" alt="Экран Live Камеры и виртуального вывода OBS" data-i18n-alt="panelLiveImgAlt" width="1440" height="900">
+            </div>
+            <div class="panel-copy">
+              <h3 data-i18n="panelLiveHeading">трансляция без фризов</h3>
+              <p data-i18n="panelLiveLead">Независимый захват камеры на стороне сервера продолжает отправку в OBS Virtual Camera, даже если окно свёрнуто.</p>
+              <dl class="panel-facts">
+                <div>
+                  <dt data-i18n="panelLiveFact1Title">keepalive кадра для discord</dt>
+                  <dd data-i18n="panelLiveFact1Desc">Устраняет падение потока через две минуты в фоновом режиме</dd>
+                </div>
+                <div>
+                  <dt data-i18n="panelLiveFact2Title">подстройка на лету</dt>
+                  <dd data-i18n="panelLiveFact2Desc">Смена энхансера, зеркала и маски рта без перезапуска потока</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="panel-grid" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+            <div class="screen-frame" data-slot="tab-compare-img" data-kind="product" data-alt="Экран Студии со сравнением">
+              <img src="./assets/studio-compare.png" alt="Встроенное сравнение До и После в окне Deep-Live-Cam Studio" data-i18n-alt="panelCompareImgAlt" width="1440" height="900">
+            </div>
+            <div class="panel-copy">
+              <h3 data-i18n="panelCompareHeading">студийная обработка</h3>
+              <p data-i18n="panelCompareLead">Выбор исходного и целевого лица, точечный маппинг нескольких людей, прозрачность и живой прогресс по WebSocket.</p>
+              <dl class="panel-facts">
+                <div>
+                  <dt data-i18n="panelCompareFact1Title">режим до и после</dt>
+                  <dd data-i18n="panelCompareFact1Desc">Мгновенный ползунок на предпросмотре до запуска длинного видео</dd>
+                </div>
+                <div>
+                  <dt data-i18n="panelCompareFact2Title">случайное лицо</dt>
+                  <dd data-i18n="panelCompareFact2Desc">Загрузка тестового портрета с сервера в один клик</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="panel-grid" id="panel-diag" role="tabpanel" aria-labelledby="tab-diag" hidden>
+            <div class="screen-frame" data-slot="tab-diag-img" data-kind="product" data-alt="Экран диагностики системы">
+              <img src="./assets/studio-diagnostics.png" alt="Диагностика GPU, моделей и OBS Virtual Camera" data-i18n-alt="panelDiagImgAlt" width="1440" height="900">
+            </div>
+            <div class="panel-copy">
+              <h3 data-i18n="panelDiagHeading">контроль окружения</h3>
+              <p data-i18n="panelDiagLead">Наглядная проверка активного провайдера, размеров скачанных ONNX-весов, кодеков FFmpeg и виртуальной камеры.</p>
+              <dl class="panel-facts">
+                <div>
+                  <dt>cuda, tensorrt, directml</dt>
+                  <dd data-i18n="panelDiagFact1Desc">Точная сводка провайдеров ONNX Runtime и доступных камер</dd>
+                </div>
+                <div>
+                  <dt data-i18n="panelDiagFact2Title">контроль моделей</dt>
+                  <dd data-i18n="panelDiagFact2Desc">Подтверждение целостности всех весов и пакета buffalo_l</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="pipeline-bar" aria-label="Поток данных Live-режима" data-i18n-aria="pipeAria">
+            <div class="pipe-node">
+              <strong data-i18n="pipe1Title">1. захват камеры</strong>
+              <span>server capture / dshow</span>
+            </div>
+            <div class="pipe-node pipe-node--accent">
+              <strong data-i18n="pipe2Title">2. gpu инференс</strong>
+              <span>cuda / directml (inswapper)</span>
+            </div>
+            <div class="pipe-node">
+              <strong data-i18n="pipe3Title">3. виртуальный выход</strong>
+              <span>pyvirtualcam (obs 33+)</span>
+            </div>
+            <div class="pipe-node">
+              <strong data-i18n="pipe4Title">4. звонок и стрим</strong>
+              <span>discord / zoom / meet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="band-download">
+      <div class="container band-grid">
+        <div class="band-copy">
+          <h2 data-i18n="instHeading">установка за один шаг</h2>
+          <p class="lead" data-i18n="instLead">Запустите DeepLiveCam_Setup.exe, отметьте установку OBS Virtual Camera при необходимости и дождитесь загрузки моделей.</p>
+          <div class="hero-actions">
+            <a class="btn btn--secondary" href="./downloads/DeepLiveCam_Setup.exe" download="DeepLiveCam_Setup.exe" data-i18n="instCta">
+              скачать DeepLiveCam_Setup.exe
+            </a>
+          </div>
+          <div class="legal-box">
+            <p data-i18n="instLegal1">Исходный код приложения распространяется по лицензии GNU AGPL v3.0 с открытым доступом к изменениям.</p>
+            <p data-i18n="instLegal2">Предобученные веса InsightFace предназначены исключительно для личного и некоммерческого использования.</p>
+          </div>
+        </div>
+
+        <div class="screen-frame" data-slot="diagnostics" data-kind="product" data-alt="Окно диагностики системы Deep-Live-Cam Studio">
+          <img
+            src="./assets/studio-diagnostics.png"
+            alt="Статус CUDA, моделей ONNX и OBS Virtual Camera в системе"
+            data-i18n-alt="instImgAlt"
+            width="1440"
+            height="900"
+          >
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-close">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="В начало страницы" data-i18n-aria="footerTopAria">
+          <img class="wordmark-mark" src="./assets/logo.svg" alt="" width="28" height="28">
+          <span class="wordmark-text">
+            <span class="wordmark-title">deep-live-cam</span>
+            <span class="wordmark-sub">studio</span>
+          </span>
+        </a>
+        <p class="footer-note" data-i18n="footerNote">
+          Локальная обработка без облачных серверов и подписок. Все вычисления остаются на вашей видеокарте.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="#requirements" data-i18n="footerReq">требования</a>
+          <a href="#workflow" data-i18n="footerWorkflow">режимы</a>
+          <a href="https://github.com/smmisha/deep-live-cam-studio">github</a>
+          <a href="./LICENSE.txt" data-i18n="footerLicense">лицензия agpl-3.0</a>
+          <a href="./ThirdPartyNotices.txt" data-i18n="footerNotices">сторонние компоненты</a>
+        </div>
+        <div class="footer-legal" data-i18n="footerLegal">Декабрь 2026, Deep-Live-Cam Studio, локальная дистрибуция Windows x64</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      ru: {
+        pageTitle: 'Deep-Live-Cam Studio: локальная замена лиц для Windows',
+        metaDesc: 'Десктопное приложение для замены лиц на фото, видео и в реальном времени через OBS Virtual Camera с поддержкой CUDA и DirectML.',
+        navHomeAria: 'Deep-Live-Cam Studio на главную',
+        navAria: 'Навигация по странице',
+        langSwitchAria: 'Выбор языка',
+        navRequirements: 'требования',
+        navCompare: 'сравнение',
+        navWorkflow: 'режимы',
+        navInstall: 'установка',
+        navDownload: 'скачать .exe',
+        heroVerb: 'меняйте',
+        heroRest: 'лица в реальном времени',
+        heroLead: 'Отдельное окно для Windows, рендер фото и видео, прямой сигнал в Discord через OBS Virtual Camera.',
+        heroCtaPrimary: 'скачать .exe (2,25 МБ)',
+        heroCtaSecondary: 'режимы работы',
+        heroImgAlt: 'Интерфейс Deep-Live-Cam Studio после замены нескольких лиц на фото',
+        reqHeading: 'платформы и состав сборки',
+        reqLead: 'Лёгкий веб-установщик настраивает окружение и докачивает веса под вашу видеокарту.',
+        reqProfileNvidia: 'onnxruntime-gpu + cuda graph для максимального fps в live и пакетном рендере',
+        reqProfileAmdTitle: 'amd и intel (directml)',
+        reqProfileAmd: 'автопереключение на directml при установке или откат на cpu',
+        spec1Label: 'Установщик и режимы',
+        spec1Title: 'DeepLiveCam_Setup.exe (2,25 МБ) для Windows 10 и 11 (64-бит)',
+        spec1Detail: 'Ярлыки для Web Studio App, браузера и классического PySide6',
+        spec2Label: 'Аппаратное ускорение',
+        spec2Title: 'NVIDIA CUDA (RTX), AMD / Intel DirectML или CPU',
+        spec2Detail: 'Автовыбор onnxruntime-gpu или onnxruntime-directml при установке',
+        spec3Label: 'AI-модели (~1,9 ГБ)',
+        spec3Detail: 'Загружаются с HuggingFace с докачкой и проверкой размера',
+        spec4Label: 'Видео и звук',
+        spec4Title: 'FFmpeg и аппаратные кодеки h264_nvenc / h264_amf',
+        spec4Detail: 'Сохранение аудиодорожки, чётных размеров кадра и исходного FPS',
+        spec5Label: 'Виртуальная камера',
+        spec5Title: 'Прямой вывод в OBS Virtual Camera (OBS Studio 33+)',
+        spec5Detail: 'Работает в Discord и Zoom даже при свёрнутом окне',
+        cmpHeading: 'до и после обработки',
+        cmpLead: 'Потяните ползунок, чтобы сравнить исходный снимок и локальный вывод модели с улучшением GFPGAN.',
+        cmpBeforeAlt: 'Исходный кадр до замены лиц',
+        cmpAfterAlt: 'Результат замены лиц через inswapper_128 и GFPGAN',
+        cmpTagAfter: 'после (cuda + gfpgan)',
+        cmpTagBefore: 'до',
+        cmpRangeAria: 'Сравнение кадра до и после замены лица',
+        cmpCaption: 'Реальный вывод ядра Deep-Live-Cam на нескольких лицах с маской рта',
+        wfHeading: 'три режима одного окна',
+        wfLead: 'Локальный сервер FastAPI переключает студию рендера, live-камеру и контроль драйверов.',
+        wfTablistAria: 'Экраны приложения',
+        tabLive: 'live и discord',
+        tabCompare: 'студия и маппинг',
+        tabDiag: 'диагностика gpu',
+        panelLiveImgAlt: 'Экран Live Камеры и виртуального вывода OBS',
+        panelLiveHeading: 'трансляция без фризов',
+        panelLiveLead: 'Независимый захват камеры на стороне сервера продолжает отправку в OBS Virtual Camera, даже если окно свёрнуто.',
+        panelLiveFact1Title: 'keepalive кадра для discord',
+        panelLiveFact1Desc: 'Устраняет падение потока через две минуты в фоновом режиме',
+        panelLiveFact2Title: 'подстройка на лету',
+        panelLiveFact2Desc: 'Смена энхансера, зеркала и маски рта без перезапуска потока',
+        panelCompareImgAlt: 'Встроенное сравнение До и После в окне Deep-Live-Cam Studio',
+        panelCompareHeading: 'студийная обработка',
+        panelCompareLead: 'Выбор исходного и целевого лица, точечный маппинг нескольких людей, прозрачность и живой прогресс по WebSocket.',
+        panelCompareFact1Title: 'режим до и после',
+        panelCompareFact1Desc: 'Мгновенный ползунок на предпросмотре до запуска длинного видео',
+        panelCompareFact2Title: 'случайное лицо',
+        panelCompareFact2Desc: 'Загрузка тестового портрета с сервера в один клик',
+        panelDiagImgAlt: 'Диагностика GPU, моделей и OBS Virtual Camera',
+        panelDiagHeading: 'контроль окружения',
+        panelDiagLead: 'Наглядная проверка активного провайдера, размеров скачанных ONNX-весов, кодеков FFmpeg и виртуальной камеры.',
+        panelDiagFact1Desc: 'Точная сводка провайдеров ONNX Runtime и доступных камер',
+        panelDiagFact2Title: 'контроль моделей',
+        panelDiagFact2Desc: 'Подтверждение целостности всех весов и пакета buffalo_l',
+        pipeAria: 'Поток данных Live-режима',
+        pipe1Title: '1. захват камеры',
+        pipe2Title: '2. gpu инференс',
+        pipe3Title: '3. виртуальный выход',
+        pipe4Title: '4. звонок и стрим',
+        instHeading: 'установка за один шаг',
+        instLead: 'Запустите DeepLiveCam_Setup.exe, отметьте установку OBS Virtual Camera при необходимости и дождитесь загрузки моделей.',
+        instCta: 'скачать DeepLiveCam_Setup.exe',
+        instLegal1: 'Исходный код приложения распространяется по лицензии GNU AGPL v3.0 с открытым доступом к изменениям.',
+        instLegal2: 'Предобученные веса InsightFace предназначены исключительно для личного и некоммерческого использования.',
+        instImgAlt: 'Статус CUDA, моделей ONNX и OBS Virtual Camera в системе',
+        footerTopAria: 'В начало страницы',
+        footerNote: 'Локальная обработка без облачных серверов и подписок. Все вычисления остаются на вашей видеокарте.',
+        footerReq: 'требования',
+        footerWorkflow: 'режимы',
+        footerLicense: 'лицензия agpl-3.0',
+        footerNotices: 'сторонние компоненты',
+        footerLegal: 'Декабрь 2026, Deep-Live-Cam Studio, локальная дистрибуция Windows x64'
+      },
+      uk: {
+        pageTitle: 'Deep-Live-Cam Studio: локальна заміна облич для Windows',
+        metaDesc: 'Десктопний застосунок для заміни облич на фото, відео та в реальному часі через OBS Virtual Camera з підтримкою CUDA й DirectML.',
+        navHomeAria: 'Deep-Live-Cam Studio на головну',
+        navAria: 'Навігація сторінкою',
+        langSwitchAria: 'Вибір мови',
+        navRequirements: 'вимоги',
+        navCompare: 'порівняння',
+        navWorkflow: 'режими',
+        navInstall: 'інсталяція',
+        navDownload: 'завантажити .exe',
+        heroVerb: 'змінюйте',
+        heroRest: 'обличчя в реальному часі',
+        heroLead: 'Окреме вікно для Windows, рендер фото й відео, прямий сигнал у Discord через OBS Virtual Camera.',
+        heroCtaPrimary: 'завантажити .exe (2,25 МБ)',
+        heroCtaSecondary: 'режими роботи',
+        heroImgAlt: 'Інтерфейс Deep-Live-Cam Studio після заміни кількох облич на фото',
+        reqHeading: 'платформи та склад збірки',
+        reqLead: 'Легкий вебінсталятор налаштовує середовище й докачує ваги під вашу відеокарту.',
+        reqProfileNvidia: 'onnxruntime-gpu + cuda graph для максимального fps у live та пакетному рендері',
+        reqProfileAmdTitle: 'amd та intel (directml)',
+        reqProfileAmd: 'автоперемикання на directml під час інсталяції або відкат на cpu',
+        spec1Label: 'Інсталятор і режими',
+        spec1Title: 'DeepLiveCam_Setup.exe (2,25 МБ) для Windows 10 та 11 (64-біт)',
+        spec1Detail: 'Ярлики для Web Studio App, браузера й класичного PySide6',
+        spec2Label: 'Апаратне прискорення',
+        spec2Title: 'NVIDIA CUDA (RTX), AMD / Intel DirectML або CPU',
+        spec2Detail: 'Автовибір onnxruntime-gpu або onnxruntime-directml під час інсталяції',
+        spec3Label: 'AI-моделі (~1,9 ГБ)',
+        spec3Detail: 'Завантажуються з HuggingFace з докачуванням і перевіркою розміру',
+        spec4Label: 'Відео та звук',
+        spec4Title: 'FFmpeg і апаратні кодеки h264_nvenc / h264_amf',
+        spec4Detail: 'Збереження аудіодоріжки, парних розмірів кадру та вихідного FPS',
+        spec5Label: 'Віртуальна камера',
+        spec5Title: 'Прямий вивід в OBS Virtual Camera (OBS Studio 33+)',
+        spec5Detail: 'Працює в Discord і Zoom навіть зі згорнутим вікном',
+        cmpHeading: 'до і після обробки',
+        cmpLead: 'Потягніть повзунок, щоб порівняти вихідний знімок і локальний вивід моделі з покращенням GFPGAN.',
+        cmpBeforeAlt: 'Вихідний кадр до заміни облич',
+        cmpAfterAlt: 'Результат заміни облич через inswapper_128 і GFPGAN',
+        cmpTagAfter: 'після (cuda + gfpgan)',
+        cmpTagBefore: 'до',
+        cmpRangeAria: 'Порівняння кадру до і після заміни обличчя',
+        cmpCaption: 'Реальний вивід ядра Deep-Live-Cam на кількох обличчях із маскою рота',
+        wfHeading: 'три режими одного вікна',
+        wfLead: 'Локальний сервер FastAPI перемикає студію рендеру, live-камеру та контроль драйверів.',
+        wfTablistAria: 'Екрани застосунку',
+        tabLive: 'live та discord',
+        tabCompare: 'студія та мапінг',
+        tabDiag: 'діагностика gpu',
+        panelLiveImgAlt: 'Екран Live Камери та віртуального виводу OBS',
+        panelLiveHeading: 'трансляція без фризів',
+        panelLiveLead: 'Незалежне захоплення камери на боці сервера продовжує передачу в OBS Virtual Camera, навіть якщо вікно згорнуте.',
+        panelLiveFact1Title: 'keepalive кадру для discord',
+        panelLiveFact1Desc: 'Усуває завмирання потоку через дві хвилини у фоновому режимі',
+        panelLiveFact2Title: 'підлаштування на льоту',
+        panelLiveFact2Desc: 'Зміна енхансера, дзеркала й маски рота без перезапуску потоку',
+        panelCompareImgAlt: 'Вбудоване порівняння До і Після у вікні Deep-Live-Cam Studio',
+        panelCompareHeading: 'студійна обробка',
+        panelCompareLead: 'Вибір вихідного й цільового обличчя, точковий мапінг кількох людей, прозорість і живий прогрес через WebSocket.',
+        panelCompareFact1Title: 'режим до і після',
+        panelCompareFact1Desc: 'Миттєвий повзунок на попередньому перегляді до запуску довгого відео',
+        panelCompareFact2Title: 'випадкове обличчя',
+        panelCompareFact2Desc: 'Завантаження тестового портрета із сервера в один клік',
+        panelDiagImgAlt: 'Діагностика GPU, моделей та OBS Virtual Camera',
+        panelDiagHeading: 'контроль середовища',
+        panelDiagLead: 'Наочна перевірка активного провайдера, розмірів завантажених ONNX-ваг, кодеків FFmpeg і віртуальної камери.',
+        panelDiagFact1Desc: 'Точне зведення провайдерів ONNX Runtime та доступних камер',
+        panelDiagFact2Title: 'контроль моделей',
+        panelDiagFact2Desc: 'Підтвердження цілісності всіх ваг і пакета buffalo_l',
+        pipeAria: 'Потік даних Live-режиму',
+        pipe1Title: '1. захоплення камери',
+        pipe2Title: '2. gpu-інференс',
+        pipe3Title: '3. віртуальний вихід',
+        pipe4Title: '4. дзвінок і стрим',
+        instHeading: 'інсталяція за один крок',
+        instLead: 'Запустіть DeepLiveCam_Setup.exe, за потреби позначте встановлення OBS Virtual Camera й дочекайтеся завантаження моделей.',
+        instCta: 'завантажити DeepLiveCam_Setup.exe',
+        instLegal1: 'Вихідний код застосунку поширюється за ліцензією GNU AGPL v3.0 з відкритим доступом до змін.',
+        instLegal2: 'Попередньо навчені ваги InsightFace призначені виключно для особистого та некомерційного використання.',
+        instImgAlt: 'Статус CUDA, моделей ONNX та OBS Virtual Camera в системі',
+        footerTopAria: 'На початок сторінки',
+        footerNote: 'Локальна обробка без хмарних серверів і підписок. Усі обчислення залишаються на вашій відеокарті.',
+        footerReq: 'вимоги',
+        footerWorkflow: 'режими',
+        footerLicense: 'ліцензія agpl-3.0',
+        footerNotices: 'сторонні компоненти',
+        footerLegal: 'Грудень 2026, Deep-Live-Cam Studio, локальна дистрибуція Windows x64'
+      },
+      en: {
+        pageTitle: 'Deep-Live-Cam Studio: local face swap for Windows',
+        metaDesc: 'Desktop app for photo, video, and live face swap via OBS Virtual Camera with NVIDIA CUDA and DirectML support.',
+        navHomeAria: 'Deep-Live-Cam Studio home',
+        navAria: 'Page navigation',
+        langSwitchAria: 'Language selector',
+        navRequirements: 'requirements',
+        navCompare: 'compare',
+        navWorkflow: 'modes',
+        navInstall: 'install',
+        navDownload: 'download .exe',
+        heroVerb: 'swap',
+        heroRest: 'faces in real time',
+        heroLead: 'Standalone Windows window, photo and video rendering, direct feed into Discord over OBS Virtual Camera.',
+        heroCtaPrimary: 'download .exe (2.25 MB)',
+        heroCtaSecondary: 'app modes',
+        heroImgAlt: 'Deep-Live-Cam Studio interface after swapping multiple faces on a photo',
+        reqHeading: 'platforms and bundle',
+        reqLead: 'A lightweight web installer configures the environment and fetches weights matched to your GPU.',
+        reqProfileNvidia: 'onnxruntime-gpu + cuda graph for peak fps in live camera and batch renders',
+        reqProfileAmdTitle: 'amd and intel (directml)',
+        reqProfileAmd: 'automatic switch to directml during setup or cpu fallback',
+        spec1Label: 'Installer and launchers',
+        spec1Title: 'DeepLiveCam_Setup.exe (2.25 MB) for Windows 10 and 11 (64-bit)',
+        spec1Detail: 'Shortcuts for Web Studio App, browser UI, and classic PySide6',
+        spec2Label: 'Hardware acceleration',
+        spec2Title: 'NVIDIA CUDA (RTX), AMD / Intel DirectML, or CPU',
+        spec2Detail: 'Auto-selects onnxruntime-gpu or onnxruntime-directml during install',
+        spec3Label: 'AI models (~1.9 GB)',
+        spec3Detail: 'Downloaded from HuggingFace with resume and file size checks',
+        spec4Label: 'Video and audio',
+        spec4Title: 'FFmpeg and hardware encoders h264_nvenc / h264_amf',
+        spec4Detail: 'Preserves audio track, even frame dimensions, and source FPS',
+        spec5Label: 'Virtual camera',
+        spec5Title: 'Direct output to OBS Virtual Camera (OBS Studio 33+)',
+        spec5Detail: 'Stays active in Discord and Zoom even when minimized',
+        cmpHeading: 'before and after processing',
+        cmpLead: 'Drag the handle to compare the source photo and the local model output enhanced with GFPGAN.',
+        cmpBeforeAlt: 'Original frame before face swap',
+        cmpAfterAlt: 'Swapped faces output via inswapper_128 and GFPGAN',
+        cmpTagAfter: 'after (cuda + gfpgan)',
+        cmpTagBefore: 'before',
+        cmpRangeAria: 'Compare frame before and after face swap',
+        cmpCaption: 'Actual Deep-Live-Cam engine output on multiple faces with mouth mask enabled',
+        wfHeading: 'three modes in one window',
+        wfLead: 'A local FastAPI server drives the render studio, live camera feed, and driver diagnostics.',
+        wfTablistAria: 'Application views',
+        tabLive: 'live and discord',
+        tabCompare: 'studio and mapping',
+        tabDiag: 'gpu diagnostics',
+        panelLiveImgAlt: 'Live Camera screen and OBS virtual output',
+        panelLiveHeading: 'freeze-free streaming',
+        panelLiveLead: 'Server-side camera capture keeps feeding OBS Virtual Camera even when the window is minimized.',
+        panelLiveFact1Title: 'discord frame keepalive',
+        panelLiveFact1Desc: 'Prevents the video stream from stalling after two minutes in background',
+        panelLiveFact2Title: 'live adjustments',
+        panelLiveFact2Desc: 'Switch enhancer, mirror, and mouth mask without restarting the stream',
+        panelCompareImgAlt: 'Built-in Before and After slider inside Deep-Live-Cam Studio',
+        panelCompareHeading: 'studio processing',
+        panelCompareLead: 'Pick source and target faces, per-person face mapping, opacity, and live WebSocket progress.',
+        panelCompareFact1Title: 'before and after mode',
+        panelCompareFact1Desc: 'Instant split slider on frame preview before starting a full video render',
+        panelCompareFact2Title: 'random face',
+        panelCompareFact2Desc: 'Load a sample portrait from the server in one click',
+        panelDiagImgAlt: 'System diagnostics for GPU, models, and OBS Virtual Camera',
+        panelDiagHeading: 'environment control',
+        panelDiagLead: 'Clear status readout for active execution provider, downloaded ONNX weights, FFmpeg codecs, and virtual cam.',
+        panelDiagFact1Desc: 'Exact inventory of ONNX Runtime providers and available cameras',
+        panelDiagFact2Title: 'model verification',
+        panelDiagFact2Desc: 'Integrity readout for all ONNX weights and buffalo_l pack',
+        pipeAria: 'Live mode data flow',
+        pipe1Title: '1. camera capture',
+        pipe2Title: '2. gpu inference',
+        pipe3Title: '3. virtual output',
+        pipe4Title: '4. call and stream',
+        instHeading: 'one-step installation',
+        instLead: 'Run DeepLiveCam_Setup.exe, optionally enable OBS Virtual Camera installation, and wait for models to download.',
+        instCta: 'download DeepLiveCam_Setup.exe',
+        instLegal1: 'Application source code is distributed under GNU AGPL v3.0 with open source access to modifications.',
+        instLegal2: 'Pretrained InsightFace weights are intended strictly for personal and non-commercial use.',
+        instImgAlt: 'Status of CUDA, ONNX models, and OBS Virtual Camera on system',
+        footerTopAria: 'Back to top',
+        footerNote: 'Local processing with zero cloud servers or subscriptions. Every frame stays on your own GPU.',
+        footerReq: 'requirements',
+        footerWorkflow: 'modes',
+        footerLicense: 'agpl-3.0 license',
+        footerNotices: 'third-party notices',
+        footerLegal: 'December 2026, Deep-Live-Cam Studio, local Windows x64 distribution'
+      }
+    };
+
+    const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+    const applyLang = (code, persist = true) => {
+      const lang = I18N[code] ? code : 'ru';
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        const key = el.dataset.i18nAlt;
+        if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+      });
+
+      langButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+      });
+
+      if (persist) {
+        try {
+          localStorage.setItem('dlc_site_lang', lang);
+        } catch (_) {}
+      }
+    };
+
+    const detectInitialLang = () => {
+      try {
+        const param = new URLSearchParams(window.location.search).get('lang');
+        if (param && I18N[param]) return param;
+        const saved = localStorage.getItem('dlc_site_lang');
+        if (saved && I18N[saved]) return saved;
+      } catch (_) {}
+      const navLang = (navigator.language || '').toLowerCase();
+      if (navLang.startsWith('uk')) return 'uk';
+      if (navLang.startsWith('ru')) return 'ru';
+      return 'ru';
+    };
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang, true));
+    });
+    applyLang(detectInitialLang(), false);
+
+    const baStage = document.getElementById('ba-stage');
+    const baRange = baStage ? baStage.querySelector('.ba-range') : null;
+    if (baStage && baRange) {
+      const updateSplit = (val) => {
+        baStage.style.setProperty('--ba-split', `${val}%`);
+      };
+      updateSplit(baRange.value);
+      baRange.addEventListener('input', (e) => updateSplit(e.target.value));
+    }
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('aria-controls');
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+      });
+    });
+
+    window.hallmarkSlots = (m) => {
+      for (const [k, v] of Object.entries(m)) {
+        const s = document.querySelector(`[data-slot="${k}"]`);
+        if (!s) continue;
+        const im = new Image();
+        im.src = typeof v === 'string' ? v : v.src;
+        im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+        s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+        s.prepend(im);
+      }
+    };
+    document.querySelectorAll('[data-slot] img').forEach((i) => {
+      if (i.complete && !i.naturalWidth) i.remove();
+      else i.addEventListener('error', () => i.remove(), { once: true });
+    });
+  </script>
+</body>
+</html>
