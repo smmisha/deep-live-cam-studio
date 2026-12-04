@@ -1,0 +1,9 @@
+Deep-Live-Cam/venv/
+Deep-Live-Cam/models/
+backend/.workspace/
+frontend/node_modules/
+faces/
+*.log
+__pycache__/
+.pytest_cache/
+installer-src/Output/*.exe

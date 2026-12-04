@@ -1,0 +1,26 @@
+Deep-Live-Cam Studio — Third-Party Licenses & Notices
+=======================================================
+
+1. Core Application (Deep-Live-Cam & Studio Extensions)
+   License: GNU Affero General Public License v3.0 (AGPL-3.0)
+   See: Deep-Live-Cam\LICENSE
+   Upstream repository: https://github.com/hacksider/Deep-Live-Cam
+
+   Any distribution or network-accessible modification of this software must
+   comply with the terms of the GNU AGPL v3.0, including preserving copyright
+   notices and making complete corresponding source code available.
+
+2. AI Models & Pretrained Weights (Downloaded During Setup)
+   - InsightFace (buffalo_l / inswapper_128 / inswapper_128_fp16):
+     Subject to InsightFace Non-Commercial Research License. Commercial use of
+     InsightFace pretrained models is prohibited unless separately licensed by
+     the model authors.
+   - GFPGAN (GFPGANv1.4, gfpgan-1024): Apache-2.0 License.
+   - GPEN (GPEN-BFR-256, GPEN-BFR-512): Research / non-commercial model terms
+     from the original GPEN authors.
+
+3. Desktop & Virtual Camera Runtime Components
+   - Qt for Python / PySide6 & QtWebEngine: GNU LGPL v3 / GPL v3.
+   - FastAPI, Uvicorn, Pydantic: MIT / BSD-3-Clause Licenses.
+   - OBS Studio & OBS Virtual Camera (optional external component): GPL v2.
+   - FFmpeg (optional external component): LGPL v2.1 / GPL v2+.
